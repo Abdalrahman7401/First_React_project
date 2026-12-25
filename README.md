@@ -1,16 +1,57 @@
-# React + Vite
+# News Manager – React Practice Project
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small news-entry interface built with **React** and **Vite**. The app demonstrates component composition and React state management using Context API and the `useReducer` hook.
 
-Currently, two official plugins are available:
+## Features
+- Add a news item with title, publisher, date, and content.
+- Share news state between components through React Context.
+- Manage state transitions with a reducer.
+- Render the news collection as reusable components.
+- Bootstrap is included as a styling dependency.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
+- React
+- JavaScript (ES Modules)
+- Vite
+- React Context
+- `useReducer`
+- Bootstrap
 
-## React Compiler
+## State Flow
+```mermaid
+flowchart TD
+ Form[NewsForm] -->|dispatch ADD| Context[News Context]
+ Context --> Reducer[News Reducer]
+ Reducer --> State[News State]
+ State --> List[NewsList]
+ List --> Item[NewsItem]
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run Locally
+```bash
+git clone https://github.com/Abdalrahman7401/First_React_project.git
+cd First_React_project
+npm install
+npm run dev
+```
+Open the local URL printed by Vite.
 
-## Expanding the ESLint configuration
+## Available Scripts
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Build the app for production |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | Run ESLint |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Current Limitations
+- News items are stored in React state only and are lost when the page is refreshed.
+- There is no backend or database integration.
+- The reducer currently supports adding and deleting items; persistent storage and editing are not included in the documented scope.
+- This is a learning exercise, not a production news platform.
+
+## Possible Improvements
+- Add form validation and accessible labels.
+- Add edit functionality and confirmation before deleting.
+- Persist data through local storage or a backend API.
+- Improve responsive styling and add a project screenshot.
